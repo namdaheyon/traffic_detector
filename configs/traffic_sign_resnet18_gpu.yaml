@@ -1,0 +1,74 @@
+image_size:
+  height: 360
+  width: 640
+num_classes: 10
+backbone: resnet18
+pretrained: false
+feature_layer: layer2
+head_dropout_prob: 0.1
+anchor_sizes:
+  - [112, 95]
+  - [154, 123]
+  - [202, 172]
+  - [312, 304]
+  - [386, 322]
+  - [507, 264]
+
+batch_size: 16
+epochs: 20
+num_workers: 2
+learning_rate: 0.0003
+weight_decay: 0.0001
+early_stopping_patience: 5
+early_stopping_min_delta: 0.0001
+use_augmentation: true
+augmentation:
+  horizontal_flip_prob: 0.5
+  shift_scale_rotate_prob: 0.5
+  shift_limit: 0.08
+  scale_limit: 0.18
+  rotate_limit: 12
+  hsv_prob: 0.3
+  hue_shift_limit: 8
+  sat_shift_limit: 18
+  val_shift_limit: 12
+  brightness_contrast_prob: 0.4
+  brightness_limit: 0.15
+  contrast_limit: 0.15
+  gamma_prob: 0.25 # gamma 낮음 → 어두운 부분이 더 밝아짐gamma 높음 → 중간톤/어두운 부분이 더 어두워짐
+
+  gamma_limit: [80, 125]
+  shadow_prob: 0.2
+  shadow_roi: [0.0, 0.0, 1.0, 1.0]
+  num_shadows_limit: [1, 2]
+  shadow_dimension: 5
+  shadow_intensity_range: [0.55, 0.85]
+  noise_prob: 0.2
+  noise_std_range: [0.01, 0.05]
+  noise_mean_range: [0.0, 0.0]
+  noise_per_channel: true
+  grayscale_prob: 0.1
+  blur_prob: 0.15
+  blur_limit: 3
+  min_visibility: 0.25
+
+pos_iou_threshold: 0.5
+neg_iou_threshold: 0.4
+objectness_loss_weight: 1.0
+classification_loss_weight: 1.0
+bbox_loss_weight: 2.0
+score_threshold: 0.9
+nms_iou_threshold: 0.2
+class_agnostic_nms: true
+webcam_smoothing_alpha: 0.6
+webcam_smoothing_iou_threshold: 0.3
+
+class_file: data/classes.txt
+train_image_dir: data/images/train
+val_image_dir: data/images/val
+test_image_dir: data/images/test
+train_label_dir: data/labels/train
+val_label_dir: data/labels/val
+test_label_dir: data/labels/test
+checkpoint_dir: checkpoints
+output_dir: runs/train

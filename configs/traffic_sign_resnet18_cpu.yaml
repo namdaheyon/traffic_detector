@@ -1,0 +1,65 @@
+image_size: 224
+num_classes: 10
+backbone: resnet18
+pretrained: false
+feature_layer: layer3 #어느 정도 층에서 특징을 뽑을 것인지 
+head_dropout_prob: 0.1
+anchor_sizes:
+  - [39, 59]
+  - [54, 77]
+  - [71, 107]
+  - [109, 189]
+  - [135, 201]
+  - [178, 165]
+
+batch_size: 8
+epochs: 8
+num_workers: 0 #학습용 이미지와 라벨을 모델에 넣기 좋은 tensor 형태로 준비하는 작업자 수 
+learning_rate: 0.0003
+weight_decay: 0.0001
+early_stopping_patience: 4
+early_stopping_min_delta: 0.0001
+use_augmentation: true
+augmentation:
+  horizontal_flip_prob: 0.5 #이미지에 좌우 반전을 적용 확률
+  shift_scale_rotate_prob: 0.5 #이미지에 이동/확대축소/회전적용 확률 
+  shift_limit: 0.08 #이미지를 상하좌우로 얼마나 이동시킬지(이미지가 중간에만 있지 않도록 함 ),정도 
+  scale_limit: 0.18 #이미지 확대 축소 범위 
+  rotate_limit: 12 #회전 범위
+  hsv_prob: 0.3
+  hue_shift_limit: 8
+  sat_shift_limit: 18
+  val_shift_limit: 12
+  brightness_contrast_prob: 0.4 #밝기/대비 변경 확률 
+  brightness_limit: 0.15 #밝기변경 범위 
+  contrast_limit: 0.15 #대비 변경 범위 
+  gamma_prob: 0.25
+  gamma_limit: [80, 125]
+  shadow_prob: 0.2
+  shadow_roi: [0.0, 0.0, 1.0, 1.0]
+  num_shadows_limit: [1, 2]
+  shadow_dimension: 5
+  shadow_intensity_range: [0.55, 0.85]
+  noise_prob: 0.2
+  noise_std_range: [0.01, 0.05]
+  noise_mean_range: [0.0, 0.0]
+  noise_per_channel: true
+  grayscale_prob: 0.1
+  blur_prob: 0.15 #블러 적용 확률 
+  blur_limit: 3 #블러 강도 
+  min_visibility: 0.25 #바운딩 박스 최소 보존 비율 ex)변형 후에도 원래 객체의 최소 25% 이상이 보여야 그 바운딩 박스를 유지한다
+
+pos_iou_threshold: 0.5
+neg_iou_threshold: 0.4
+score_threshold: 0.4
+nms_iou_threshold: 0.5
+
+class_file: data/classes.txt
+train_image_dir: data/images/train
+val_image_dir: data/images/val
+test_image_dir: data/images/test
+train_label_dir: data/labels/train
+val_label_dir: data/labels/val
+test_label_dir: data/labels/test
+checkpoint_dir: checkpoints
+output_dir: runs/train

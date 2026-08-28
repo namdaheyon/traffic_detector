@@ -1,0 +1,10 @@
+child_zone
+crosswalk
+bicycle_only
+traffic_signal
+no_pedestrian_crossing
+no_entry
+no_bicycle
+road_work
+danger
+railroad_crossing

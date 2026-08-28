@@ -1,0 +1,40 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Collected and generated dataset files
+# Keep only the class definition used by the code.
+data/*
+!data/classes.txt
+raw/
+
+# Training, evaluation, and inference outputs
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# Large local archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.swp
